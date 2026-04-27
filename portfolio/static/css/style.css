@@ -1,0 +1,230 @@
+/* 1. SETUP & THEME VARIABLES */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary: #00f2fe;
+    --secondary: #4facfe;
+    --dark: #080a12;
+    --text-color: #ffffff;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.08);
+    --secondary-text: rgba(255, 255, 255, 0.6);
+}
+
+/* Light Mode Sozlamalari */
+[data-theme='light'] {
+    --dark: #f8f9fa;
+    --text-color: #080a12;
+    --glass: rgba(0, 0, 0, 0.05);
+    --border: rgba(0, 0, 0, 0.1);
+    --secondary-text: #444444;
+}
+
+/* 2. GLOBAL RESET */
+body {
+    background-color: var(--dark) !important;
+    color: var(--text-color) !important;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+    margin: 0;
+}
+
+/* 3. HEADER & NAVBAR (Ixchamlashtirilgan) */
+.glass-header {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0 !important; /* Header endi kichkina */
+    transition: 0.4s ease;
+    z-index: 1000;
+}
+
+.nav-link {
+    color: var(--text-color) !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.profile-img-mini {
+    width: 35px !important;
+    height: 35px !important;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    object-fit: cover;
+}
+
+/* 4. CARDS & UTILITIES */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    color: var(--text-color);
+    transition: 0.4s ease;
+}
+
+.text-gradient {
+    background: linear-gradient(45deg, var(--secondary), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 5. BUTTONS & FORMS */
+.btn-cyber {
+    background: linear-gradient(45deg, var(--secondary), var(--primary));
+    color: #fff !important;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+}
+
+.form-control {
+    background: var(--glass) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-color) !important;
+}
+
+/* 6. SCROLLBAR */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--dark), var(--primary), var(--dark));
+    border-radius: 10px;
+}
+
+/* Noise Effect Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+}
+/* Hero sectionni navbar tagidan chiqarish */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px; /* Navbar balandligi miqdorida joy tashlaymiz */
+    position: relative;
+}
+
+/* Agar mobil qurilmada ham muammo bo'lsa */
+@media (max-width: 991px) {
+    .hero {
+        padding-top: 100px;
+        text-align: center; /* Mobil versiyada matnni markazga olish chiroyli chiqadi */
+    }
+}
+/* 1. Barcha bo'limlar uchun standart masofa */
+section {
+    padding: 100px 0 !important; /* Tepa va pastdan 100px joy ochadi */
+    scroll-margin-top: 80px;    /* Link bosilganda Navbar yozuvni yopib qo'ymasligi uchun */
+}
+
+/* 2. Hero (Asosiy) qism uchun alohida sozlama */
+.hero {
+    padding: 150px 0 100px 0 !important; /* Hero sectionni navbardan uzoqlashtirish */
+}
+
+/* 3. Sarlavhalar tepasidagi masofani aniqlashtirish */
+section h2 {
+    margin-bottom: 50px !important; /* Sarlavha va kontent orasidagi joy */
+}
+/* --- NAVBAR BUTTONS REDESIGN --- */
+
+/* Dark/Light mode tugmasi dizayni */
+.theme-btn-glass {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.theme-btn-glass:hover {
+    background: var(--primary);
+    color: var(--dark);
+    transform: rotate(15deg) scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+}
+
+/* Mobil menu (toggler) dizayni */
+.custom-toggler {
+    border: 1px solid var(--border) !important;
+    padding: 8px !important;
+    border-radius: 10px !important;
+    background: var(--glass) !important;
+    transition: 0.3s;
+}
+
+.custom-toggler:active {
+    transform: scale(0.95);
+}
+
+.custom-toggler .navbar-toggler-icon {
+    width: 22px;
+    height: 22px;
+}
+/* --- SOCIAL ICONS REDESIGN --- */
+.social-icon-box {
+    width: 60px !important;       /* Katta va salobatli o'lcham */
+    height: 60px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 15px;          /* Zamonaviy burchaklar */
+    color: var(--text-color);
+    font-size: 1.7rem;            /* Ikonkalarning o'zi ham katta */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-decoration: none !important;
+}
+
+.social-icon-box:hover {
+    transform: translateY(-10px) scale(1.1);
+    background: var(--primary);
+    color: var(--dark) !important;
+    border-color: var(--primary);
+    box-shadow: 0 10px 25px rgba(0, 242, 254, 0.4);
+}
+
+/* Konteyner ichidagi masofa (gap-3) */
+.gap-3 {
+    gap: 1.5rem !important;
+}
+.project-img img {
+    width: 100%;
+    height: 250px; /* Rasmlarning balandligini bir xil qilamiz */
+    object-fit: cover; /* Rasmni qolipga moslab kesadi (cho'zmaydi) */
+    object-position: top; /* Rasmni tepa qismini markazga oladi */
+}
+
+/* Karta o'lchamlari bir xil bo'lishi uchun */
+.project-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card .p-4 {
+    flex-grow: 1; /* Matn qismini bir xil balandlikda ushlab turadi */
+    min-height: 200px;
+}
